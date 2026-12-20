@@ -23,9 +23,10 @@
 * { box-sizing: border-box; }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   min-height: 100vh;
   margin: 0;
+  overflow: hidden;
   background:
     radial-gradient(ellipse at 2% 100%, rgba(35, 54, 75, .3), transparent 34%),
     var(--page);
@@ -35,12 +36,15 @@ button, input, select { font: inherit; }
 
 .app-shell {
   width: min(100%, 1440px);
-  min-height: 100vh;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
   margin: 0 auto;
-  padding: 27px 16px 12px 9px;
+  padding: 12px 16px;
   display: grid;
   grid-template-columns: 261px minmax(0, 1fr);
   gap: 20px;
+  align-items: center;
 }
 
 .sidebar { min-width: 0; }
@@ -138,8 +142,8 @@ button, input, select { font: inherit; }
   align-items: center;
 }
 
-.chart-area { min-width: 0; padding: 15px 0 12px 15px; }
-.forecast-chart { width: 100%; height: auto; overflow: visible; display: block; }
+.chart-area { min-width: 0; max-height: 352px; padding: 15px 0 12px 15px; align-self: center; }
+.forecast-chart { width: 100%; max-height: 352px; height: auto; overflow: visible; display: block; }
 .grid-line { stroke: #344153; stroke-width: 1; }
 .row-line { stroke: #293648; stroke-width: 1; }
 .tick-line { stroke: #7d8999; stroke-width: 1; }
@@ -223,7 +227,7 @@ button, input, select { font: inherit; }
 }
 
 @media (max-width: 900px) {
-  .app-shell { grid-template-columns: 230px minmax(0, 1fr); gap: 15px; padding: 20px 14px; }
+  .app-shell { grid-template-columns: 230px minmax(0, 1fr); gap: 15px; padding: 12px 14px; }
   .brand-name { font-size: 24px; }
   .settings-panel { padding-right: 16px; padding-left: 16px; }
   .overview-panel { grid-template-columns: minmax(0, 1fr) 190px; gap: 18px; padding: 17px; }
@@ -233,33 +237,80 @@ button, input, select { font: inherit; }
 }
 
 @media (max-width: 680px) {
-  .app-shell { display: flex; flex-direction: column; gap: 16px; padding: 14px; }
-  .brand { margin: 0 0 12px 3px; }
-  .settings-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; padding: 17px; }
-  .field { margin: 0; gap: 7px; }
-  .field-label { min-height: 14px; font-size: 11px; }
-  .select-wrap select, .text-input { height: 39px; font-size: 12px; }
-  .overview-panel { grid-template-columns: 1fr; gap: 14px; padding: 18px 15px; }
-  .chart-area { padding: 15px 8px 14px 18px; }
+  .app-shell { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 8px 10px; }
+  .sidebar { display: flex; flex: 0 0 auto; flex-direction: column; gap: 6px; }
+  .dashboard { flex: 1 1 0; min-height: 0; gap: 8px; }
+  .brand { height: 28px; margin: 0 0 0 2px; }
+  .brand-mark { width: 24px; height: 24px; }
+  .brand-mark svg { width: 20px; height: 20px; }
+  .brand-name { font-size: 21px; }
+  .settings-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; padding: 8px; }
+  .field { min-width: 0; margin: 0; gap: 3px; }
+  .field-label { min-height: 12px; overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+  .select-wrap select, .text-input { height: 30px; font-size: 11px; }
+  .select-wrap select { padding-right: 22px; padding-left: 30px; }
+  .select-wrap::after { right: 7px; top: 7px; }
+  .flag { left: 8px; font-size: 12px; }
+  .currency-symbol, .input-with-prefix > span { left: 9px; font-size: 11px; }
+  .currency-select select { padding-left: 25px; }
+  .input-with-prefix .text-input { padding-left: 21px; }
+  .text-input { padding: 0 7px; }
+  .overview-panel { flex: 1 1 0; min-height: 0; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 4px; padding: 8px; }
+  .chart-area { min-height: 0; padding: 0; }
+  .forecast-chart { height: 100%; }
   .metric-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .metric-card { height: 98px; padding: 10px 9px; }
-  .metric-heading { gap: 5px; }
-  .metric-icon { width: 20px; height: 20px; }
-  .metric-icon svg { width: 15px; height: 15px; }
-  .metric-heading h2 { font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
-  .metric-percent { font-size: 10px; }
-  .metric-value { margin: 10px 0 8px; font-size: 24px; }
-  .metric-track { height: 8px; }
-  .rates-panel { min-height: 190px; padding: 19px 18px 16px; }
-  .rate-control { row-gap: 10px; }
+  .metric-card { min-width: 0; height: 68px; padding: 6px; }
+  .metric-heading { gap: 3px; }
+  .metric-icon { width: 16px; height: 16px; }
+  .metric-icon svg { width: 12px; height: 12px; }
+  .metric-heading h2 { min-width: 0; overflow: hidden; font-size: 9px; text-overflow: ellipsis; }
+  .metric-percent { font-size: 8px; }
+  .metric-value { margin: 5px 0; font-size: 18px; }
+  .metric-track { height: 5px; }
+  .rates-panel { flex: 0 0 106px; min-height: 0; padding: 9px 12px; }
+  .rate-control { row-gap: 6px; }
+  .rate-label, .rate-value { font-size: 10px; }
+  .rate-control input[type=range] { height: 8px; }
+  .rate-control input[type=range]::-webkit-slider-thumb { width: 20px; height: 20px; border-width: 3px; }
+  .rate-control input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-width: 3px; }
 }
 
 @media (max-width: 400px) {
-  .settings-panel { grid-template-columns: 1fr; }
-  .metric-heading { gap: 4px; }
-  .metric-card { padding-right: 7px; padding-left: 7px; }
-  .metric-heading h2 { font-size: 10px; }
-  .metric-percent { font-size: 9px; }
+  .settings-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric-list { gap: 5px; }
+  .metric-heading { gap: 2px; }
+}
+
+@media (max-height: 560px) and (max-width: 680px) {
+  .brand { height: 22px; }
+  .brand-mark { width: 20px; height: 20px; }
+  .brand-mark svg { width: 17px; height: 17px; }
+  .brand-name { font-size: 18px; }
+  .settings-panel { gap: 4px 7px; padding: 6px; }
+  .field { gap: 2px; }
+  .select-wrap select, .text-input { height: 26px; }
+  .overview-panel { padding: 5px; }
+  .metric-card { height: 56px; padding: 4px; }
+  .metric-icon { display: none; }
+  .metric-value { font-size: 16px; }
+  .rates-panel { flex-basis: 88px; padding: 6px 10px; }
+  .rate-label, .rate-value { font-size: 9px; }
+}
+
+@media (max-height: 640px) and (min-width: 681px) {
+  .app-shell { padding-top: 2px; padding-bottom: 2px; }
+}
+
+@media (max-height: 610px) and (min-width: 681px) {
+  .dashboard { gap: 10px; }
+  .overview-panel { min-height: 0; padding: 12px; }
+  .metric-list { gap: 8px; }
+  .metric-card { height: 88px; padding: 8px 10px; }
+  .metric-value { margin: 5px 0; font-size: 24px; }
+  .rates-panel { min-height: 140px; padding: 14px 22px; }
+  .settings-panel { padding: 16px; }
+  .field { gap: 6px; margin-bottom: 13px; }
+  .select-wrap select, .text-input { height: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
