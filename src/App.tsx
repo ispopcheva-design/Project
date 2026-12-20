@@ -95,10 +95,17 @@ function App() {
   const [leadRate, setLeadRate] = useState(40)
   const [prospectRate, setProspectRate] = useState(20)
   const [hoveredMonth, setHoveredMonth] = useState<number | null>(null)
+  const [compactChart, setCompactChart] = useState(() => window.innerWidth <= 680)
 
   useEffect(() => {
     document.documentElement.lang = language
   }, [language])
+
+  useEffect(() => {
+    const updateChartLayout = () => setCompactChart(window.innerWidth <= 680)
+    window.addEventListener('resize', updateChartLayout)
+    return () => window.removeEventListener('resize', updateChartLayout)
+  }, [])
 
   const t = copy[language]
   const activeCurrency = currencyOptions.find((option) => option.value === currency)!
@@ -131,9 +138,9 @@ function App() {
   const chartTicks = [0, 20, 40, 60, 80, 100, 120]
   const barWidth = (value: number) => (Math.min(value, axisMax) / axisMax) * chartWidth
   const chartWidth = 440
-  const top = 14
-  const rowGap = 51
-  const barHeight = 39
+  const top = compactChart ? 8 : 14
+  const rowGap = compactChart ? 31 : 51
+  const barHeight = compactChart ? 23 : 39
   const chartBottom = top + Math.max(1, months.length) * rowGap - 4
   const chartHeight = chartBottom + 32
   const selectedMonth = hoveredMonth === null ? null : months[hoveredMonth]
