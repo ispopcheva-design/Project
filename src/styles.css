@@ -89,6 +89,7 @@ button, input, select { font: inherit; }
 }
 .field:last-child { margin-bottom: 0; }
 .field-label, .rate-label { color: var(--label); font-size: 12px; font-weight: 600; }
+.field-label { font-size: 14px; }
 
 .select-wrap, .input-with-prefix { position: relative; display: flex; align-items: center; }
 .select-wrap select, .text-input {
@@ -246,7 +247,7 @@ button, input, select { font: inherit; }
   .brand-name { font-size: 21px; }
   .settings-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; padding: 8px; }
   .field { min-width: 0; margin: 0; gap: 3px; }
-  .field-label { min-height: 12px; overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+  .field-label { min-height: 14px; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
   .select-wrap select, .text-input { height: 30px; font-size: 11px; }
   .select-wrap select { padding-right: 22px; padding-left: 30px; }
   .select-wrap::after { right: 7px; top: 7px; }
