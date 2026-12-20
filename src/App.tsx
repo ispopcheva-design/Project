@@ -86,7 +86,7 @@ function MetricIcon({ type }: { type: 'folder' | 'person' | 'trophy' }) {
 }
 
 function App() {
-  const [language, setLanguage] = useState<Language>('bg')
+  const [language, setLanguage] = useState<Language>('en')
   const [currency, setCurrency] = useState<Currency>('USD')
   const [startDate, setStartDate] = useState('2026-05-08')
   const [endDate, setEndDate] = useState('2026-11-04')
