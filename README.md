@@ -15,4 +15,4 @@ npm run dev
 - Leads = customers × 100 / lead response rate.
 - Prospects = leads × 100 / prospect response rate.
 
-The campaign chart shows the cumulative forecast by month. The interface supports English, Bulgarian, and German, and USD, EUR, GBP, and BGN.
+The campaign chart shows the cumulative forecast by month. The interface defaults to Bulgarian and also supports English and German, along with USD, EUR, GBP, and BGN.
