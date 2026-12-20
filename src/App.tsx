@@ -104,9 +104,9 @@ function App() {
     maximumFractionDigits: 0,
   }).format(value)
 
-  const chartMax = Math.max(10, Math.ceil(prospectCount / 20) * 20)
-  const axisMax = Math.ceil(chartMax / 20) * 20
-  const chartTicks = Array.from({ length: Math.max(2, axisMax / 20 + 1) }, (_, index) => index * 20)
+  const axisMax = 130
+  const chartTicks = [0, 20, 40, 60, 80, 100, 120]
+  const barWidth = (value: number) => (Math.min(value, axisMax) / axisMax) * chartWidth
   const chartWidth = 440
   const top = 14
   const rowGap = 51
@@ -202,9 +202,9 @@ function App() {
                   >
                     <line x1="0" y1={y + barHeight + 4} x2={chartWidth} y2={y + barHeight + 4} className="row-line" />
                     <text x="-10" y={y + barHeight / 2 + 4} textAnchor="end" className="month-label">{month.month}</text>
-                    <rect x="0" y={y} width={(month.prospects / axisMax) * chartWidth} height={barHeight} className="bar-prospects" />
-                    <rect x="0" y={y + 5} width={(month.leads / axisMax) * chartWidth} height={barHeight - 10} className="bar-leads" />
-                    <rect x="0" y={y + 9} width={(month.customers / axisMax) * chartWidth} height={barHeight - 18} className="bar-customers" />
+                    <rect x="0" y={y} width={barWidth(month.prospects)} height={barHeight} className="bar-prospects" />
+                    <rect x="0" y={y + 5} width={barWidth(month.leads)} height={barHeight - 10} className="bar-leads" />
+                    <rect x="0" y={y + 9} width={barWidth(month.customers)} height={barHeight - 18} className="bar-customers" />
                   </g>
                 )
               })}
