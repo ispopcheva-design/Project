@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
-type Language = 'en' | 'bg'
+type Language = 'en' | 'bg' | 'de'
 type Currency = 'USD' | 'EUR' | 'GBP' | 'BGN'
 
 const copy = {
@@ -40,13 +40,31 @@ const copy = {
     name: 'LeadPredictor',
     dateError: 'Крайната дата трябва да е след началната дата.',
   },
+  de: {
+    language: 'Sprache',
+    currency: 'Währung',
+    start: 'Kampagnenstart',
+    end: 'Kampagnenende',
+    revenue: 'Gesamtumsatz',
+    order: 'Durchschnittlicher Bestellwert',
+    leadRate: 'Antwortrate potenzieller Kunden',
+    prospectRate: 'Antwortrate von Kontakten',
+    prospects: 'Kontakte',
+    leads: 'Interessenten',
+    customers: 'Kunden',
+    month: 'Monat',
+    people: 'Personen',
+    flag: '🇩🇪',
+    name: 'LeadPredictor',
+    dateError: 'Das Kampagnenende muss nach dem Kampagnenstart liegen.',
+  },
 } satisfies Record<Language, Record<string, string>>
 
-const currencyOptions: { value: Currency; label: string; symbol: string }[] = [
-  { value: 'USD', label: 'US Dollar', symbol: '$' },
-  { value: 'EUR', label: 'Euro', symbol: '€' },
-  { value: 'GBP', label: 'British Pound', symbol: '£' },
-  { value: 'BGN', label: 'Bulgarian Lev', symbol: 'лв' },
+const currencyOptions: { value: Currency; label: Record<Language, string>; symbol: string }[] = [
+  { value: 'USD', label: { en: 'US Dollar', bg: 'Щатски долар', de: 'US-Dollar' }, symbol: '$' },
+  { value: 'EUR', label: { en: 'Euro', bg: 'Евро', de: 'Euro' }, symbol: '€' },
+  { value: 'GBP', label: { en: 'British Pound', bg: 'Британска лира', de: 'Britisches Pfund' }, symbol: '£' },
+  { value: 'BGN', label: { en: 'Bulgarian Lev', bg: 'Български лев', de: 'Bulgarischer Lew' }, symbol: 'лв' },
 ]
 
 function FunnelIcon() {
@@ -78,6 +96,10 @@ function App() {
   const [prospectRate, setProspectRate] = useState(20)
   const [hoveredMonth, setHoveredMonth] = useState<number | null>(null)
 
+  useEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
+
   const t = copy[language]
   const activeCurrency = currencyOptions.find((option) => option.value === currency)!
   const campaignValid = new Date(endDate) > new Date(startDate)
@@ -100,7 +122,8 @@ function App() {
     })
   }, [campaignValid, customerCount, endDate, leadCount, prospectCount, startDate])
 
-  const formatMoney = (value: number) => new Intl.NumberFormat(language === 'bg' ? 'bg-BG' : 'en-US', {
+  const numberLocale = language === 'bg' ? 'bg-BG' : language === 'de' ? 'de-DE' : 'en-US'
+  const formatMoney = (value: number) => new Intl.NumberFormat(numberLocale, {
     maximumFractionDigits: 0,
   }).format(value)
 
@@ -131,6 +154,7 @@ function App() {
               <select value={language} onChange={(event) => setLanguage(event.target.value as Language)} aria-label={t.language}>
                 <option value="en">English</option>
                 <option value="bg">Български</option>
+                <option value="de">Deutsch</option>
               </select>
             </span>
           </label>
@@ -140,7 +164,7 @@ function App() {
             <span className="select-wrap currency-select">
               <span className="currency-symbol">{activeCurrency.symbol}</span>
               <select value={currency} onChange={(event) => setCurrency(event.target.value as Currency)} aria-label={t.currency}>
-                {currencyOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                {currencyOptions.map((option) => <option key={option.value} value={option.value}>{option.label[language]}</option>)}
               </select>
             </span>
           </label>
